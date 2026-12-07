@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+out/
+storybook-static/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+*.tsbuildinfo
+apps/web/next-env.d.ts
+IMPLEMENTATION.md
+AGENTS.md
+README.md
+docs/
+docker-compose.yml
+scripts/sql-diagnostic/

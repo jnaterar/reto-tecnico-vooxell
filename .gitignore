@@ -1,0 +1,36 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds
+node_modules/
+.next/
+out/
+dist/
+build/
+storybook-static/
+.turbo/
+*.tsbuildinfo
+apps/web/next-env.d.ts
+
+# Logs y temporales
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Cobertura y artefactos de test
+coverage/
+playwright-report/
+test-results/
+
+# Documentos y notas internas locales
+docs/demo.md
+docs/ai-usage.md
+AGENTS.md
+apps/web/AGENTS.md
+AI_EXPLOITATION.md
+REQUERIMIENTOS.md
+REQUIREMENTS.md
+IMPLEMENTATION.md

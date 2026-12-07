@@ -1,0 +1,315 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pc-color-text, #142238);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--pc-color-text-muted, #4b5c74);
+}
+
+.noticePanel {
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #0044cc;
+  background-color: #f8fafc;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.noticeTriggerContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.noticeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #0044cc;
+  flex-shrink: 0;
+}
+
+.noticeChevron {
+  flex-shrink: 0;
+  color: #475569;
+  transition: transform 160ms ease;
+}
+
+.noticeChevronOpen {
+  transform: rotate(180deg);
+}
+
+.noticeText {
+  margin: 0;
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.noticeText strong {
+  color: #0f172a;
+}
+
+.contractSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.accordionItem {
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 140ms ease;
+}
+
+.accordionItem:hover {
+  border-color: #cbd5e1;
+}
+
+.accordionTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1rem;
+  border: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.accordionTrigger:hover {
+  background-color: #f8fafc;
+}
+
+.accordionTrigger:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: -2px;
+}
+
+.accordionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accordionBody {
+  padding: 0.875rem 1rem;
+  border-top: 1px solid #f1f5f9;
+  background-color: #ffffff;
+  animation: panelFadeIn 140ms ease;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.specActionRow {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.15rem;
+}
+
+.panelDotNeutral {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.contractList {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contractItem {
+  font-size: 0.84375rem;
+  line-height: 1.5;
+  color: var(--pc-color-text-muted, #475569);
+}
+
+.contractItem strong {
+  color: var(--pc-color-text, #0f172a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordionItem,
+  .accordionTrigger,
+  .accordionBody,
+  .specLink,
+  .noticeChevron {
+    transition: none;
+    animation: none;
+  }
+}
+
+.specLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 2.35rem;
+  padding: 0 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.specLink:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.specLink:focus-visible {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+}
+
+.statusMessage {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.errorMessage {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #b91c1c;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #7f1d1d;
+  font-size: 0.9rem;
+}
+
+.swaggerContainer {
+  background-color: var(--pc-color-surface, #ffffff);
+  border: 1px solid var(--pc-color-border, #d5dce6);
+  border-radius: var(--pc-radius-lg, 14px);
+  padding: 0.875rem;
+  box-shadow: var(
+    --pc-shadow-sm,
+    0 2px 6px -1px rgba(20, 34, 56, 0.07),
+    0 1px 3px -1px rgba(20, 34, 56, 0.04)
+  );
+  overflow-x: auto;
+}
+
+/* Ajustes acotados para evitar desbordamiento horizontal en pantallas estrechas */
+.swaggerContainer :global(.swagger-ui .wrapper) {
+  padding: 0 0.5rem;
+}
+
+.swaggerContainer :global(.swagger-ui .info) {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.swaggerContainer :global(.swagger-ui .info .description) {
+  display: none;
+}
+
+.swaggerContainer :global(.swagger-ui select),
+.swaggerContainer :global(.swagger-ui input[type='text']) {
+  appearance: none;
+  height: 2.25rem;
+  border: 1px solid var(--pc-color-border, #dce4ef);
+  border-radius: 8px;
+  padding: 0.375rem 0.75rem;
+  background-color: var(--pc-color-surface, #ffffff);
+  color: var(--pc-color-text, #0f172a);
+  font-family: var(--pc-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+.swaggerContainer :global(.swagger-ui select:focus),
+.swaggerContainer :global(.swagger-ui select:focus-visible),
+.swaggerContainer :global(.swagger-ui input[type='text']:focus),
+.swaggerContainer :global(.swagger-ui input[type='text']:focus-visible) {
+  outline: none;
+  border-color: var(--pc-color-focus, #1d5bbf);
+  box-shadow: 0 0 0 3px var(--pc-color-focus-ring, rgba(29, 91, 191, 0.18));
+}
+
+.swaggerContainer :global(.swagger-ui .opblock) {
+  background: #ffffff;
+  border: 1px solid var(--pc-color-border, #dce4ef);
+  border-radius: 10px;
+  box-shadow: var(--pc-shadow-xs, 0 1px 2px rgba(20, 34, 56, 0.05));
+}
+
+.swaggerContainer :global(.swagger-ui .opblock-summary) {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.swaggerContainer :global(.swagger-ui .opblock.is-open .opblock-summary) {
+  border-bottom: 1px solid var(--pc-color-border, #dce4ef);
+}
+
+.swaggerContainer :global(.swagger-ui .opblock-summary-path) {
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .specActionRow {
+    justify-content: stretch;
+  }
+
+  .specLink {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

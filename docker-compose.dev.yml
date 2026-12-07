@@ -1,0 +1,126 @@
+services:
+  packages-watch:
+    image: ${COMPOSE_PROJECT_NAME:-reto-vooxell-natera}-dev:local
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    restart: 'no'
+    volumes:
+      - ./package.json:/app/package.json:ro
+      - ./package-lock.json:/app/package-lock.json:ro
+      - ./tsconfig.base.json:/app/tsconfig.base.json:ro
+      - ./scripts/dev-supervisor.mjs:/app/scripts/dev-supervisor.mjs:ro
+      - ./packages:/app/packages
+      - ./apps/web/package.json:/app/apps/web/package.json:ro
+      - ./apps/worker/package.json:/app/apps/worker/package.json:ro
+      - ./scripts/sql-diagnostic/package.json:/app/scripts/sql-diagnostic/package.json:ro
+      - dev-node-modules:/app/node_modules
+      - core-dist:/app/packages/core/dist
+      - ui-kit-dist:/app/packages/ui-kit/dist
+    command: ['node', 'scripts/dev-supervisor.mjs', 'packages']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const fs=require('node:fs');const req=['/tmp/packages-ready','packages/core/dist/index.js','packages/core/dist/server/index.js','packages/ui-kit/dist/index.js','packages/ui-kit/dist/index.d.ts','packages/ui-kit/dist/ui-kit.css'];process.exit(req.every((p)=>fs.existsSync(p))?0:1)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 5s
+
+  web:
+    image: ${COMPOSE_PROJECT_NAME:-reto-vooxell-natera}-dev:local
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      packages-watch:
+        condition: service_healthy
+    environment:
+      APP_ENV: 'local'
+      NODE_ENV: 'development'
+      HOSTNAME: '0.0.0.0'
+      PORT: '3000'
+      WATCHPACK_POLLING: 'true'
+    volumes:
+      - ./package.json:/app/package.json:ro
+      - ./tsconfig.base.json:/app/tsconfig.base.json:ro
+      - ./apps/web:/app/apps/web
+      - ./packages/core/package.json:/app/packages/core/package.json:ro
+      - ./packages/ui-kit/package.json:/app/packages/ui-kit/package.json:ro
+      - dev-node-modules:/app/node_modules
+      - core-dist:/app/packages/core/dist:ro
+      - ui-kit-dist:/app/packages/ui-kit/dist:ro
+      - web-next:/app/apps/web/.next
+    command:
+      [
+        'npm',
+        '--workspace=@promotion-console/web',
+        'run',
+        'dev',
+        '--',
+        '--hostname',
+        '0.0.0.0',
+        '--port',
+        '3000',
+      ]
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+
+  worker:
+    image: ${COMPOSE_PROJECT_NAME:-reto-vooxell-natera}-dev:local
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      packages-watch:
+        condition: service_healthy
+    environment:
+      APP_ENV: 'local'
+      NODE_ENV: 'development'
+    volumes:
+      - ./package.json:/app/package.json:ro
+      - ./tsconfig.base.json:/app/tsconfig.base.json:ro
+      - ./scripts/dev-supervisor.mjs:/app/scripts/dev-supervisor.mjs:ro
+      - ./apps/worker:/app/apps/worker
+      - ./packages/core/package.json:/app/packages/core/package.json:ro
+      - dev-node-modules:/app/node_modules
+      - core-dist:/app/packages/core/dist:ro
+      - worker-dist:/app/apps/worker/dist
+    command: ['node', 'scripts/dev-supervisor.mjs', 'worker']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const fs=require('node:fs');const cmd=fs.readFileSync('/proc/1/cmdline','utf8');process.exit(cmd.includes('dev-supervisor.mjs')&&fs.existsSync('/app/apps/worker/dist/main.js')?0:1)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  dev-node-modules:
+  core-dist:
+  ui-kit-dist:
+  web-next:
+  worker-dist:

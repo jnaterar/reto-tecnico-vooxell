@@ -1,0 +1,48 @@
+.input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--pc-radius-md, 10px);
+  background-color: #ffffff;
+  color: var(--pc-color-text, #142238);
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.input:hover:not(:disabled) {
+  border-color: #94a3b8;
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: none;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--pc-color-danger, #b91c1c);
+  box-shadow: none;
+}
+
+.input:disabled,
+.input:read-only {
+  background-color: #f8fafc;
+  color: var(--pc-color-text-muted, #4b5c74);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}

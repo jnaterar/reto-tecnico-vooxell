@@ -1,0 +1,104 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 0.875rem;
+}
+
+.summary {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--pc-color-text-muted, #4b5c74);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.pageSizeControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pageSizeLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.pageSizeSelect {
+  height: 2.15rem;
+  min-width: 4.75rem;
+  padding: 0.35rem 2.25rem 0.35rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  appearance: none;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.875rem 0.875rem;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+
+.pageSizeSelect:hover:not(:disabled) {
+  border-color: #94a3b8;
+}
+
+.pageSizeSelect:focus,
+.pageSizeSelect:focus-visible {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: none;
+}
+
+.pageSizeSelect:disabled {
+  background-color: #f8fafc;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.navButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .actions {
+    display: contents;
+  }
+
+  .navButtons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .navButtons > button {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,114 @@
+name: reto-vooxell-natera
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest@sha256:11927f5edc5122658e90b3a80ee36e8aef779310bf771415c1d89271859c73fd
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MSSQL_PORT:-1433}:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD es obligatorio en .env}"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest@sha256:11927f5edc5122658e90b3a80ee36e8aef779310bf771415c1d89271859c73fd
+    platform: linux/amd64
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      MSSQL_HOST: "sqlserver"
+      MSSQL_DATABASE: "${MSSQL_DATABASE:-promociones_db}"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?MSSQL_SA_PASSWORD es obligatorio en .env}"
+      MSSQL_RUNTIME_USER: "${MSSQL_RUNTIME_USER:-promo_runtime}"
+      MSSQL_RUNTIME_PASSWORD: "${MSSQL_RUNTIME_PASSWORD:?MSSQL_RUNTIME_PASSWORD es obligatorio en .env}"
+    volumes:
+      - ./sql:/sql:ro
+      - ./scripts/db-init.sh:/scripts/db-init.sh:ro
+    entrypoint: ["/bin/bash", "/scripts/db-init.sh"]
+
+  web:
+    image: ${COMPOSE_PROJECT_NAME:-reto-vooxell-natera}-web:local
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    environment:
+      APP_ENV: "${APP_ENV:-local}"
+      NODE_ENV: "production"
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+      MSSQL_HOST: "sqlserver"
+      MSSQL_PORT: "1433"
+      MSSQL_DATABASE: "${MSSQL_DATABASE:-promociones_db}"
+      MSSQL_RUNTIME_USER: "${MSSQL_RUNTIME_USER:-promo_runtime}"
+      MSSQL_RUNTIME_PASSWORD: "${MSSQL_RUNTIME_PASSWORD:?MSSQL_RUNTIME_PASSWORD es obligatorio en .env}"
+      AUDIT_ACTOR: "${AUDIT_ACTOR:-consola-operador}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+      ENABLE_API_DOCS: "${ENABLE_API_DOCS:-}"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  worker:
+    image: ${COMPOSE_PROJECT_NAME:-reto-vooxell-natera}-worker:local
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    stop_grace_period: 15s
+    environment:
+      APP_ENV: "${APP_ENV:-local}"
+      NODE_ENV: "production"
+      MSSQL_HOST: "sqlserver"
+      MSSQL_PORT: "1433"
+      MSSQL_DATABASE: "${MSSQL_DATABASE:-promociones_db}"
+      MSSQL_RUNTIME_USER: "${MSSQL_RUNTIME_USER:-promo_runtime}"
+      MSSQL_RUNTIME_PASSWORD: "${MSSQL_RUNTIME_PASSWORD:?MSSQL_RUNTIME_PASSWORD es obligatorio en .env}"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const cmd=fs.readFileSync('/proc/1/cmdline','utf8');process.exit(cmd.includes('main.js')?0:1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  sqlserver-data:

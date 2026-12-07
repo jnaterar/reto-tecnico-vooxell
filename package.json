@@ -1,0 +1,49 @@
+{
+  "name": "reto-tecnico-vooxell",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "scripts/sql-diagnostic"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "npm run build:packages && npm --workspace=@promotion-console/web run dev",
+    "dev:up": "node scripts/docker-dev.mjs up",
+    "dev:stop": "node scripts/docker-dev.mjs stop",
+    "dev:status": "node scripts/docker-dev.mjs status",
+    "dev:logs": "node scripts/docker-dev.mjs logs",
+    "dev:db-init": "node scripts/docker-dev.mjs db-init",
+    "build:packages": "npm --workspace=@promotion-console/core run build && npm --workspace=@promotion-console/ui-kit run build",
+    "build": "npm run build:packages && npm --workspace=@promotion-console/worker run build && npm --workspace=@promotion-console/web run build",
+    "lint": "eslint .",
+    "typecheck": "npm run build:packages && npm --workspace=@promotion-console/core run typecheck && npm --workspace=@promotion-console/ui-kit run typecheck && npm --workspace=@promotion-console/worker run typecheck && npm --workspace=@promotion-console/web run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build:packages && npm run test --workspaces --if-present",
+    "test:sql": "npm --workspace=reto-vooxell-sql-diagnostic run test:sql",
+    "test:openapi": "npm --workspace=@promotion-console/web run test -- src/server/openapi-spec.test.ts && npm --workspace=reto-vooxell-sql-diagnostic run test:openapi",
+    "test:docker": "node scripts/docker-e2e-verify.mjs",
+    "storybook": "npm --workspace=@promotion-console/ui-kit run storybook",
+    "storybook:build": "npm --workspace=@promotion-console/ui-kit run build-storybook",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:sql && npm --workspace=reto-vooxell-sql-diagnostic run test:http && npm --workspace=reto-vooxell-sql-diagnostic run test:recalc && npm --workspace=reto-vooxell-sql-diagnostic run test:browser && npm --workspace=reto-vooxell-sql-diagnostic run test:openapi && npm --workspace=reto-vooxell-sql-diagnostic run test:standalone"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@promotion-console/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev:watch": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@promotion-console/core": "*"
+  }
+}

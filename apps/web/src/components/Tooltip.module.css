@@ -1,0 +1,88 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 50;
+  padding: 0.35rem 0.625rem;
+  border-radius: 6px;
+  background-color: #0f172a;
+  color: #ffffff;
+  box-shadow:
+    0 10px 25px -5px rgba(15, 23, 42, 0.22),
+    0 4px 10px -2px rgba(15, 23, 42, 0.12);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  max-width: min(17.5rem, calc(100vw - 2rem));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease 80ms,
+    transform 120ms ease 80ms,
+    visibility 120ms ease 80ms;
+}
+
+.placementTop {
+  bottom: calc(100% + 0.45rem);
+}
+
+.placementBottom {
+  top: calc(100% + 0.45rem);
+}
+
+.alignStart {
+  left: 0;
+  transform: translateY(3px);
+}
+
+.placementBottom.alignStart {
+  transform: translateY(-3px);
+}
+
+.alignCenter {
+  left: 50%;
+  transform: translate(-50%, 3px);
+}
+
+.placementBottom.alignCenter {
+  transform: translate(-50%, -3px);
+}
+
+.alignEnd {
+  right: 0;
+  transform: translateY(3px);
+}
+
+.placementBottom.alignEnd {
+  transform: translateY(-3px);
+}
+
+.wrapper:hover .tooltip,
+.wrapper:focus-within .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wrapper:hover .alignStart,
+.wrapper:focus-within .alignStart,
+.wrapper:hover .alignEnd,
+.wrapper:focus-within .alignEnd {
+  transform: translateY(0);
+}
+
+.wrapper:hover .alignCenter,
+.wrapper:focus-within .alignCenter {
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    transition: none;
+  }
+}

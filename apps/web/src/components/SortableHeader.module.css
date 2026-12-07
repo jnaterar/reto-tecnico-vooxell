@@ -1,0 +1,39 @@
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.25rem;
+  margin: -0.15rem -0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.sortButton:hover:not(:disabled),
+.sortButton:focus-visible:not(:disabled) {
+  color: #0f172a;
+}
+
+.sortButtonActive {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.sortButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.indicatorActive {
+  font-size: 0.85em;
+  line-height: 1;
+  color: #0f172a;
+  font-weight: 700;
+}

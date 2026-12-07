@@ -1,0 +1,82 @@
+.switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: 2.625rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--pc-color-border, #cbd5e1);
+  border-radius: 9999px;
+  background-color: var(--pc-badge-neutral-border, #cbd5e1);
+  box-shadow: var(--pc-shadow-xs, 0 1px 2px rgba(20, 34, 56, 0.05));
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.switch::before {
+  content: '';
+  position: absolute;
+  left: 0.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  background-color: var(--pc-color-primary-contrast, #ffffff);
+  box-shadow: 0 1px 3px rgba(20, 34, 56, 0.22);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.switch:hover:not(:disabled) {
+  background-color: var(--pc-color-border-hover, #9fb0c7);
+  border-color: var(--pc-color-border-hover, #9fb0c7);
+}
+
+.switch:checked {
+  background-color: var(--pc-color-primary, #143d73);
+  border-color: var(--pc-color-primary, #143d73);
+}
+
+.switch:checked:hover:not(:disabled) {
+  background-color: var(--pc-color-primary-hover, #0f2f59);
+  border-color: var(--pc-color-primary-hover, #0f2f59);
+}
+
+.switch:checked::before {
+  transform: translateX(1.125rem);
+}
+
+.switch:focus-visible {
+  outline: none;
+  border-color: var(--pc-color-focus, #2563eb);
+  box-shadow: 0 0 0 3px var(--pc-color-focus-ring, rgba(37, 99, 235, 0.18));
+}
+
+.switch[aria-invalid='true'] {
+  border-color: var(--pc-color-danger, #b91c1c);
+  box-shadow: 0 0 0 3px var(--pc-color-danger-ring, rgba(185, 28, 28, 0.16));
+}
+
+.switch:disabled {
+  background-color: var(--pc-color-surface-disabled, #f1f5f9);
+  border-color: var(--pc-color-border, #d5dce6);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.switch:checked:disabled {
+  background-color: var(--pc-color-primary, #143d73);
+  border-color: var(--pc-color-primary, #143d73);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::before {
+    transition: none;
+  }
+}

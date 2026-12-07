@@ -1,0 +1,46 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(15, 23, 42, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 28rem;
+  background-color: var(--pc-color-surface, #ffffff);
+  color: var(--pc-color-text, #142238);
+  border: 1px solid var(--pc-color-border, #d5dce6);
+  border-radius: var(--pc-radius-lg, 14px);
+  padding: 1.5rem;
+  box-shadow: var(
+    --pc-shadow-popover,
+    0 14px 32px -6px rgba(20, 34, 56, 0.16),
+    0 4px 12px -2px rgba(20, 34, 56, 0.08)
+  );
+}
+
+.title {
+  margin: 0 0 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--pc-color-text, #142238);
+}
+
+.description {
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--pc-color-text-muted, #4b5c74);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+}

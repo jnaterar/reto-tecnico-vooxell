@@ -1,0 +1,48 @@
+:root {
+  --pc-color-bg: #f4f9ff;
+  --pc-color-surface: #ffffff;
+  --pc-color-surface-subtle: #f8fafc;
+  --pc-color-border: #cbd5e1;
+  --pc-color-text: #0f172a;
+  --pc-color-text-muted: #475569;
+  --pc-color-primary: #0044cc;
+  --pc-color-primary-hover: #0033a0;
+  --pc-color-primary-contrast: #ffffff;
+  --pc-color-primary-soft: #e0eeff;
+  --pc-color-focus: #0f172a;
+  --pc-color-border-hover: #94a3b8;
+  --pc-color-surface-disabled: #f8fafc;
+  --pc-color-danger: #b91c1c;
+  --pc-color-danger-text: #991b1b;
+  --pc-color-danger-ring: rgba(185, 28, 28, 0.16);
+  --pc-color-focus-ring: rgba(15, 23, 42, 0.12);
+
+  --pc-badge-neutral-bg: #eef2f7;
+  --pc-badge-neutral-border: #cbd5e1;
+  --pc-badge-neutral-text: #1e293b;
+  --pc-badge-info-bg: #e0eeff;
+  --pc-badge-info-border: #93c5fd;
+  --pc-badge-info-text: #0044cc;
+  --pc-badge-success-bg: #e6f6ec;
+  --pc-badge-success-border: #86efac;
+  --pc-badge-success-text: #15803d;
+  --pc-badge-warning-bg: #fef6e6;
+  --pc-badge-warning-border: #fcd34d;
+  --pc-badge-warning-text: #78350f;
+  --pc-badge-danger-bg: #fdecec;
+  --pc-badge-danger-border: #fca5a5;
+  --pc-badge-danger-text: #7f1d1d;
+
+  --pc-radius-sm: 6px;
+  --pc-radius-md: 10px;
+  --pc-radius-lg: 14px;
+  --pc-radius-pill: 9999px;
+  --pc-shadow-xs: 0 1px 2px rgba(20, 34, 56, 0.05);
+  --pc-shadow-sm: 0 2px 6px -1px rgba(20, 34, 56, 0.07), 0 1px 3px -1px rgba(20, 34, 56, 0.04);
+  --pc-shadow-md: 0 10px 24px -4px rgba(20, 34, 56, 0.12), 0 4px 10px -2px rgba(20, 34, 56, 0.06);
+  --pc-shadow-popover:
+    0 14px 32px -6px rgba(20, 34, 56, 0.16), 0 4px 12px -2px rgba(20, 34, 56, 0.08);
+  --pc-font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+}

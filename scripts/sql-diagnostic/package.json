@@ -1,0 +1,19 @@
+{
+  "name": "reto-vooxell-sql-diagnostic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Diagnóstico mínimo de conectividad Node hacia SQL Server 2022 en Docker (Etapa 1).",
+  "scripts": {
+    "start": "node index.mjs",
+    "test:sql": "vitest run --no-file-parallelism sql-integration.test.mjs api-repository.test.mjs",
+    "test:http": "vitest run --no-file-parallelism http-api.test.mjs",
+    "test:recalc": "vitest run --no-file-parallelism recalculation-integration.test.mjs",
+    "test:browser": "vitest run --no-file-parallelism browser-validation.test.mjs",
+    "test:openapi": "vitest run --no-file-parallelism openapi-e2e.test.mjs",
+    "test:standalone": "vitest run --no-file-parallelism standalone-and-duration.test.mjs"
+  },
+  "dependencies": {
+    "mssql": "^11.0.1"
+  }
+}
